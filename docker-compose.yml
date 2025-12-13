@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # MongoDB database
+  mongodb:
+    image: mongo:7.0
+    container_name: linkedin_insights_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: linkedin_insights
+
+  # Redis cache
+  redis:
+    image: redis:7-alpine
+    container_name: linkedin_insights_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # FastAPI application
+  app:
+    build: .
+    container_name: linkedin_insights_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+      - redis
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - MONGO_DB_NAME=linkedin_insights
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+      - CACHE_TTL=300
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - DEBUG=True
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+
+volumes:
+  mongodb_data:
+  redis_data:

@@ -1,0 +1,563 @@
+{
+    "info": {
+        "name": "LinkedIn Insights Microservice",
+        "description": "Complete API collection for LinkedIn Insights Microservice",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_exporter_id": "linkedin-insights"
+    },
+    "item": [
+        {
+            "name": "Health & Status",
+            "item": [
+                {
+                    "name": "Root - Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/",
+                            "host": [
+                                "{{base_url}}"
+                            ]
+                        },
+                        "description": "Basic health check endpoint"
+                    }
+                },
+                {
+                    "name": "Detailed Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/health",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        },
+                        "description": "Comprehensive health check including database, cache, and services"
+                    }
+                },
+                {
+                    "name": "Get Statistics",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/stats",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "stats"
+                            ]
+                        },
+                        "description": "Get database statistics and top pages"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Scraping",
+            "item": [
+                {
+                    "name": "Scrape LinkedIn Page (Full)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/scrape/{{page_id}}?scrape_posts=true&scrape_people=true",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "scrape",
+                                "{{page_id}}"
+                            ],
+                            "query": [
+                                {
+                                    "key": "scrape_posts",
+                                    "value": "true",
+                                    "description": "Also scrape posts"
+                                },
+                                {
+                                    "key": "scrape_people",
+                                    "value": "true",
+                                    "description": "Also scrape people"
+                                }
+                            ]
+                        },
+                        "description": "Scrape a LinkedIn page with posts and people"
+                    }
+                },
+                {
+                    "name": "Scrape Page (Basic Only)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/scrape/{{page_id}}?scrape_posts=false&scrape_people=false",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "scrape",
+                                "{{page_id}}"
+                            ],
+                            "query": [
+                                {
+                                    "key": "scrape_posts",
+                                    "value": "false"
+                                },
+                                {
+                                    "key": "scrape_people",
+                                    "value": "false"
+                                }
+                            ]
+                        },
+                        "description": "Scrape only basic page information"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Pages",
+            "item": [
+                {
+                    "name": "Get Page by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}"
+                            ]
+                        },
+                        "description": "Get page details from database"
+                    }
+                },
+                {
+                    "name": "Get Page (Auto-Scrape if Missing)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}?auto_scrape=true",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}"
+                            ],
+                            "query": [
+                                {
+                                    "key": "auto_scrape",
+                                    "value": "true",
+                                    "description": "Auto-scrape if not in database"
+                                }
+                            ]
+                        },
+                        "description": "Get page, auto-scrape if not found in DB"
+                    }
+                },
+                {
+                    "name": "List All Pages (Paginated)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages?page=1&page_size=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1",
+                                    "description": "Page number"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "10",
+                                    "description": "Items per page"
+                                }
+                            ]
+                        },
+                        "description": "List all pages with pagination"
+                    }
+                },
+                {
+                    "name": "Filter by Follower Range",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages?min_followers=20000&max_followers=40000&page=1&page_size=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages"
+                            ],
+                            "query": [
+                                {
+                                    "key": "min_followers",
+                                    "value": "20000",
+                                    "description": "Minimum follower count"
+                                },
+                                {
+                                    "key": "max_followers",
+                                    "value": "40000",
+                                    "description": "Maximum follower count"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Find pages with followers between 20k-40k"
+                    }
+                },
+                {
+                    "name": "Search by Name",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages?name=tech&page=1&page_size=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages"
+                            ],
+                            "query": [
+                                {
+                                    "key": "name",
+                                    "value": "tech",
+                                    "description": "Search term (partial match)"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Search pages by name (case-insensitive)"
+                    }
+                },
+                {
+                    "name": "Filter by Industry",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages?industry=Technology&page=1&page_size=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages"
+                            ],
+                            "query": [
+                                {
+                                    "key": "industry",
+                                    "value": "Technology",
+                                    "description": "Industry filter"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Filter pages by industry"
+                    }
+                },
+                {
+                    "name": "Combined Filters",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages?name=soft&industry=Technology&min_followers=10000&max_followers=100000&page=1&page_size=10",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages"
+                            ],
+                            "query": [
+                                {
+                                    "key": "name",
+                                    "value": "soft"
+                                },
+                                {
+                                    "key": "industry",
+                                    "value": "Technology"
+                                },
+                                {
+                                    "key": "min_followers",
+                                    "value": "10000"
+                                },
+                                {
+                                    "key": "max_followers",
+                                    "value": "100000"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "10"
+                                }
+                            ]
+                        },
+                        "description": "Combine multiple filters"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Posts",
+            "item": [
+                {
+                    "name": "Get Page Posts (15 posts)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}/posts?limit=15",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}",
+                                "posts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "15",
+                                    "description": "Number of posts to fetch"
+                                }
+                            ]
+                        },
+                        "description": "Get recent 15 posts from a page"
+                    }
+                },
+                {
+                    "name": "Get Page Posts (25 posts)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}/posts?limit=25",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}",
+                                "posts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "25"
+                                }
+                            ]
+                        },
+                        "description": "Get recent 25 posts from a page"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "People",
+            "item": [
+                {
+                    "name": "Get People Working at Company",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}/people?limit=20",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}",
+                                "people"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "20",
+                                    "description": "Number of people to fetch"
+                                }
+                            ]
+                        },
+                        "description": "Get people working at the company"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "AI Insights (Bonus)",
+            "item": [
+                {
+                    "name": "Get AI Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}/ai-summary",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}",
+                                "ai-summary"
+                            ]
+                        },
+                        "description": "Get AI-generated summary for a page"
+                    }
+                },
+                {
+                    "name": "Regenerate AI Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/pages/{{page_id}}/ai-summary?regenerate=true",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "pages",
+                                "{{page_id}}",
+                                "ai-summary"
+                            ],
+                            "query": [
+                                {
+                                    "key": "regenerate",
+                                    "value": "true",
+                                    "description": "Force regenerate summary"
+                                }
+                            ]
+                        },
+                        "description": "Force regenerate AI summary"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Cache Management (Bonus)",
+            "item": [
+                {
+                    "name": "Clear All Cache",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/cache/clear",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "cache",
+                                "clear"
+                            ]
+                        },
+                        "description": "Clear all cache entries"
+                    }
+                },
+                {
+                    "name": "Clear Page Cache",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/api/cache/clear?pattern=page:*",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "cache",
+                                "clear"
+                            ],
+                            "query": [
+                                {
+                                    "key": "pattern",
+                                    "value": "page:*",
+                                    "description": "Cache key pattern to clear"
+                                }
+                            ]
+                        },
+                        "description": "Clear cache for all pages"
+                    }
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000",
+            "type": "string"
+        },
+        {
+            "key": "page_id",
+            "value": "deepsolv",
+            "type": "string"
+        }
+    ]
+}
