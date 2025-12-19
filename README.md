@@ -401,3 +401,4 @@ Developed by Shabbir as part of GenAI Developer Intern Assignment
 ---
 
 **Note**: This application is designed for educational purposes. Always respect LinkedIn's Terms of Service and robots.txt when scraping data. For production use, consider using official LinkedIn APIs.
+# LinkedIn-Insights-Microservice
